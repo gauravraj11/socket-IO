@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Chat</title>
+  <style>
+    body { font-family: Arial; }
+    #messages { border: 1px solid #ccc; height: 250px; overflow-y: scroll; padding: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>Socket.IO Chat</h2>
+
+<div id="messages"></div><br>
+
+<input id="msg" placeholder="Type message..." autocomplete="off" />
+<button onclick="sendMessage()">Send</button>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io(); // connect to server
+
+  function sendMessage() {
+    const text = document.getElementById("msg").value;
+    socket.emit("chatMessage", text); // send to server
+    document.getElementById("msg").value = "";
+  }
+
+  // receive messages from server
+  socket.on("chatMessage", (msg) => {
+    const div = document.createElement("div");
+    div.textContent = msg;
+    document.getElementById("messages").appendChild(div);
+  });
+</script>
+
+</body>
+</html>
